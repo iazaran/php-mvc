@@ -59,7 +59,7 @@ class HttpClient
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HEADER => true,
             CURLOPT_HTTPHEADER => $headers,
-            CURLOPT_HTTPAUTH => $isBasicAuth ? CURLAUTH_ANY : '',
+            CURLOPT_HTTPAUTH => $isBasicAuth ? CURLAUTH_ANY : CURLAUTH_NONE,
             CURLOPT_USERPWD => $isBasicAuth ? implode(':', array_values($basicAuth)) : '',
             CURLOPT_NOBODY => $isBody,
             CURLOPT_CUSTOMREQUEST => $method,
@@ -68,10 +68,11 @@ class HttpClient
             CURLOPT_CONNECTTIMEOUT => $connectionTimeout,
             CURLOPT_TIMEOUT => $cURLTimeout,
             CURLOPT_FAILONERROR => $failOn4xx,
-            CURLOPT_SSL_VERIFYHOST => $verifySSL,
+            CURLOPT_SSL_VERIFYHOST => $verifySSL ? 2 : 0,
             CURLOPT_SSL_VERIFYPEER => $verifySSL,
         ];
-        curl_setopt_array($curl, array_merge($options, $customOptions));
+        // Union keeps the integer CURLOPT_* keys, which array_merge() would renumber
+        curl_setopt_array($curl, $customOptions + $options);
 
         // Executes the given cURL session
         $response = curl_exec($curl);
@@ -81,9 +82,6 @@ class HttpClient
         if (curl_error($curl)) {
             Helper::log('cURL error: ' . curl_error($curl));
         }
-
-        // Closes the cURL session
-        curl_close($curl);
 
         return [
             'status' => $status,
