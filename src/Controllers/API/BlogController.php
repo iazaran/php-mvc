@@ -140,7 +140,7 @@ class BlogController
             }
 
             XmlGenerator::feed();
-            Cache::clearCache('blog.show.' . $currentPost['slug']);
+            Cache::clearCache(['blog.show.' . $currentPost['slug'], 'api.show.' . $currentPost['slug']]);
             Cache::clearCache(['index', 'blog.index', 'api.index']);
 
             http_response_code(200);
@@ -166,7 +166,7 @@ class BlogController
         }
 
         if (Blog::delete($slug)) {
-            Cache::clearCache('blog.show.' . $slug);
+            Cache::clearCache(['blog.show.' . $slug, 'api.show.' . $slug]);
             Cache::clearCache(['index', 'blog.index', 'api.index']);
 
             http_response_code(200);

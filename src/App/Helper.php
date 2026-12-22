@@ -78,7 +78,10 @@ class Helper
      */
     public static function setAuthCookie(string $email, ?int $expires = null): bool
     {
-        return setcookie('loggedin', self::authCookie($email), [
+        // setcookie() only affects the next request, so expose it to this one too
+        $_COOKIE['loggedin'] = self::authCookie($email);
+
+        return setcookie('loggedin', $_COOKIE['loggedin'], [
             'expires' => $expires ?? time() + (86400 * COOKIE_DAYS),
             'path' => '/',
             'secure' => parse_url(URL_ROOT, PHP_URL_SCHEME) === 'https',

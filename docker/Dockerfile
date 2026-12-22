@@ -1,4 +1,6 @@
-FROM php:8.6-fpm
+# Stay on 8.5 until Xdebug has a stable PHP 8.6 release. The 8.6 images also
+# no longer ship the pecl command used below.
+FROM php:8.5-fpm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     apt-utils build-essential curl zip zlib1g-dev libssl-dev libcurl4-openssl-dev unzip \

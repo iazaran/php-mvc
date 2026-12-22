@@ -30,7 +30,7 @@ class CsvGenerator
 
         $header = Database::fetchColumn();
 
-        fputcsv($file, $header);
+        fputcsv($file, $header, escape: '\\');
 
         $sql = "SELECT * FROM $tableName";
         Database::query($sql);
@@ -38,7 +38,7 @@ class CsvGenerator
 
         $rows = Database::fetchAll();
         foreach ($rows as $row) {
-            fputcsv($file, $row);
+            fputcsv($file, $row, escape: '\\');
         }
 
         return true;

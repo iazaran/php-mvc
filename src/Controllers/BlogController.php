@@ -191,7 +191,7 @@ class BlogController
 
                 unset($_POST);
                 XmlGenerator::feed();
-                Cache::clearCache('blog.show.' . $currentPost['slug']);
+                Cache::clearCache(['blog.show.' . $currentPost['slug'], 'api.show.' . $currentPost['slug']]);
                 Cache::clearCache(['index', 'blog.index', 'api.index']);
             } else {
                 $output['status'] = 'ERROR';
@@ -222,7 +222,7 @@ class BlogController
             $output['message'] = 'The process has been completed successfully!';
 
             XmlGenerator::feed();
-            Cache::clearCache('blog.show.' . $slug);
+            Cache::clearCache(['blog.show.' . $slug, 'api.show.' . $slug]);
             Cache::clearCache(['index', 'blog.index', 'api.index']);
         } else {
             $output['status'] = 'ERROR';
